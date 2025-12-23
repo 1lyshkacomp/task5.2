@@ -1,0 +1,15 @@
+{
+  "name": "task5.2-email-notification",
+  "version": "1.0.0",
+  "description": "Serverless contact form with email notifications using Resend",
+  "main": "api/contact.js",
+  "type": "module",
+  "scripts": {
+    "start": "vercel dev"
+  },
+  "dependencies": {
+    "resend": "^3.0.0"
+  },
+  "author": "",
+  "license": "ISC"
+}
