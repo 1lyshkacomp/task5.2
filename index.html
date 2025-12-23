@@ -1,0 +1,36 @@
+<div class="card" style="margin-top: 20px;">
+    <h2>Связаться с нами</h2>
+    <form id="contactForm">
+        <input type="text" id="name" placeholder="Ваше имя" required><br><br>
+        <input type="email" id="email" placeholder="Ваш Email" required><br><br>
+        <textarea id="question" placeholder="Ваш вопрос" required></textarea><br><br>
+        <button type="submit">Отправить вопрос</button>
+    </form>
+    <p id="status"></p>
+</div>
+
+<script>
+document.getElementById('contactForm').onsubmit = async (e) => {
+    e.preventDefault();
+    const status = document.getElementById('status');
+    status.innerText = 'Отправка...';
+
+    const formData = {
+        name: document.getElementById('name').value,
+        email: document.getElementById('email').value,
+        question: document.getElementById('question').value
+    };
+
+    const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formData)
+    });
+
+    if (response.ok) {
+        status.innerText = 'Успешно! Проверьте почту.';
+    } else {
+        status.innerText = 'Ошибка при отправке.';
+    }
+};
+</script>
